@@ -20,7 +20,6 @@ A dark-first, mobile-first engineering learning PWA. The current foundation incl
 - Push notifications and reminder scheduling.
 - Secure isolated multi-language code execution (the current version does not execute arbitrary code).
 - Full lesson catalogue, adaptive testing, spaced repetition, detailed project walkthroughs, AI tutor and automated FDE assessment.
-- Push notifications and reminder scheduling.
 - Cross-device sync requires a configured Supabase project and the supplied SQL schema to be applied.
 
 ## Run locally
