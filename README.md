@@ -1,61 +1,69 @@
 # FDE LEGEND
 
-**From zero to world-class Forward Deployed Engineer.**
+**From Zero to World-Class Forward Deployed Engineer.**
 
-FDE LEGEND is a mobile-first, gamified engineering learning platform designed to take a motivated beginner from programming fundamentals to practical AI engineering and Forward Deployed Engineering.
+A dark-first, mobile-first engineering learning PWA. The current foundation includes a responsive dashboard, 12 starter curriculum schools, lesson explanations and knowledge checks, local progress/XP, an FDE discovery scenario, a project ladder, and an installable application shell.
 
-## What is included
+## Implemented in this foundation
+- Responsive desktop and mobile interface.
+- 12 curriculum schools with starter lessons, examples, exercises and FDE connections.
+- Lesson navigation, knowledge checks and completion tracking.
+- XP, achievements and curriculum search.
+- FDE customer-discovery scenario.
+- Starter project ladder.
+- PWA manifest and service worker shell caching.
+- Email/password sign-up and sign-in UI, wired to Supabase when configured.
+- Optional cloud progress sync through Supabase when configured.
 
-- 12 structured learning schools spanning computer science, programming, developer workflow, full-stack, APIs, AI, ML, cloud, software engineering, FDE, MCP/agents, and research.
-- Lesson reader with explanations, examples, and knowledge checks.
-- XP, ranks, achievements, streak tracking, and a skill dashboard.
-- Guided beginner coding exercises.
-- Enterprise FDE scenario simulator.
-- Local progress persistence.
-- Installable PWA shell and offline caching.
-- Optional Supabase schema and environment scaffold.
+## Not yet implemented / needs verification
+- Password reset and account recovery.
+- Push notifications and reminder scheduling.
+- Secure isolated multi-language code execution (the current version does not execute arbitrary code).
+- Full lesson catalogue, adaptive testing, spaced repetition, detailed project walkthroughs, AI tutor and automated FDE assessment.
+- Automated production build has not yet been verified in this environment; dependency installation is blocked by DNS/network access.
+- Cross-device sync requires a configured Supabase project and the supplied SQL schema to be applied.
 
 ## Run locally
 
-Requirements: Node.js 20+ and npm.
-
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Create a production build:
+Open the local URL printed by Vite. Supabase is optional for the demo UI. To enable email/password sign-up, sign-in and progress sync, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`.
+
+## Supabase setup
+
+1. Create a Supabase project.
+2. In Authentication → Providers, enable Email and email/password sign-in.
+3. Run `supabase-schema.sql` in the SQL editor.
+4. Add the project URL and anon/public key to `.env.local`.
+5. Never put the service-role key in frontend code.
+
+The schema enables row-level security so users can access only their own profile and progress records. Progress is saved locally in demo mode and synced to Supabase after a user signs in and configures the backend.
+
+## Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Optional Supabase setup
-
-1. Create a Supabase project.
-2. Run `supabase-schema.sql` in the SQL editor.
-3. Copy `.env.example` to `.env.local`.
-4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-
-The current learning experience stores progress locally. The SQL schema is a foundation for adding authenticated cross-device sync; do not expose a service-role key in a browser app.
+A GitHub Actions build workflow is included at `.github/workflows/build.yml`. Check the Actions tab for the result after GitHub starts the workflow.
 
 ## Deployment
 
-This is a Vite application and can be deployed to Vercel, Netlify, Cloudflare Pages, or GitHub Pages. Configure the build command as `npm run build` and output directory as `dist`. For GitHub Pages, configure the Vite base path to match the repository path.
+Deploy the Vite build output (`dist/`) to a static host such as Vercel, Netlify or Cloudflare Pages. Configure the same environment variables in the host. For client-side routing in future versions, configure SPA fallback rewrites.
 
 ## Product principles
 
-- Teach fundamentals, not just tool usage.
-- Explain code before asking learners to modify it.
-- Use mastery checks and practical projects.
-- Make progress visible without manipulative engagement loops.
-- Treat $1M compensation as an aspirational outcome, not a promise or a guaranteed career result.
+- Teach prerequisites; do not skip foundations.
+- Reward learning, not empty screen time.
+- Treat XP as motivation, not proof of competence.
+- Label simulated, local-only and production-backed features honestly.
+- Build the secure backend before claiming multi-device persistence or code execution.
 
-## Current limitations
+## Licence
 
-This foundation does not yet include a secure remote multi-language execution sandbox, production push-notification delivery, or authenticated cross-device progress synchronization. These require additional infrastructure and configuration. The simulator and code exercises are learning tools, not a production IDE.
-
-## License
-
-MIT. See [LICENSE](./LICENSE).
+MIT.
