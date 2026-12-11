@@ -6,9 +6,9 @@ A dark-first, mobile-first engineering learning PWA. The current foundation incl
 
 ## Implemented in this foundation
 - Responsive desktop and mobile interface.
-- 12 curriculum schools with starter lessons, examples, exercises and FDE connections.
+- 12 curriculum schools with 39 starter lessons, examples, exercises and FDE connections.
 - Lesson navigation, knowledge checks and completion tracking.
-- XP, achievements and curriculum search.
+- XP, daily learning streaks, achievements and curriculum search.
 - FDE customer-discovery scenario.
 - Starter project ladder.
 - Constrained Python `print()` code lab with no arbitrary code execution.
