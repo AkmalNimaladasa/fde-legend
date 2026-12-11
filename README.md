@@ -11,6 +11,7 @@ A dark-first, mobile-first engineering learning PWA. The current foundation incl
 - XP, achievements and curriculum search.
 - FDE customer-discovery scenario.
 - Starter project ladder.
+- Constrained Python `print()` code lab with no arbitrary code execution.
 - PWA manifest and service worker shell caching.
 - Email/password sign-up and sign-in UI, wired to Supabase when configured.
 - Optional cloud progress sync through Supabase when configured.
