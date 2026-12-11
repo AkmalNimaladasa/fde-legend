@@ -13,11 +13,10 @@ A dark-first, mobile-first engineering learning PWA. The current foundation incl
 - Starter project ladder.
 - Constrained Python `print()` code lab with no arbitrary code execution.
 - PWA manifest and service worker shell caching.
-- Email/password sign-up and sign-in UI, wired to Supabase when configured.
+- Email/password sign-up and sign-in UI, plus password recovery, wired to Supabase when configured.
 - Optional cloud progress sync through Supabase when configured.
 
 ## Not yet implemented / needs verification
-- Password reset and account recovery.
 - Push notifications and reminder scheduling.
 - Secure isolated multi-language code execution (the current version does not execute arbitrary code).
 - Full lesson catalogue, adaptive testing, spaced repetition, detailed project walkthroughs, AI tutor and automated FDE assessment.
