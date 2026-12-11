@@ -20,10 +20,12 @@ A dark-first, mobile-first engineering learning PWA. The current foundation incl
 - Push notifications and reminder scheduling.
 - Secure isolated multi-language code execution (the current version does not execute arbitrary code).
 - Full lesson catalogue, adaptive testing, spaced repetition, detailed project walkthroughs, AI tutor and automated FDE assessment.
-- Automated production build has not yet been verified in this environment; dependency installation is blocked by DNS/network access.
+- Push notifications and reminder scheduling.
 - Cross-device sync requires a configured Supabase project and the supplied SQL schema to be applied.
 
 ## Run locally
+
+Requires Node.js 22 or a compatible current LTS release and npm.
 
 ```bash
 npm install
@@ -50,11 +52,11 @@ npm run build
 npm run preview
 ```
 
-A GitHub Actions build workflow is included at `.github/workflows/build.yml`. Check the Actions tab for the result after GitHub starts the workflow.
+A GitHub Actions workflow runs `npm install` and `npm run build` on every push and pull request to `main`. The latest verified run passed: https://github.com/AkmalNimaladasa/fde-legend/actions/runs/48765281064. This confirms the production build, not live deployment or production backend behaviour.
 
 ## Deployment
 
-Deploy the Vite build output (`dist/`) to a static host such as Vercel, Netlify or Cloudflare Pages. Configure the same environment variables in the host. For client-side routing in future versions, configure SPA fallback rewrites.
+The repository is not yet deployed as a live public app. Deploy the Vite build output (`dist/`) to a static host such as Vercel, Netlify or Cloudflare Pages. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host's environment settings. For client-side routing in future versions, configure SPA fallback rewrites.
 
 ## Product principles
 
